@@ -1,0 +1,797 @@
+ (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
+diff --git a/index.html b/index.html
+index 2869fb380d6cdb46cadde7f9303166a72b6b7fce..d553155abe568443719f6b2baa4701a2d9d3900f 100644
+--- a/index.html
++++ b/index.html
+@@ -1,313 +1,569 @@
+ <!DOCTYPE html>
+ <html lang="ru">
+ <head>
+ <meta charset="UTF-8">
+-<title>R1ntax 2.1 – Deutsch Trainer Game</title>
++<meta name="viewport" content="width=device-width, initial-scale=1.0">
++<title>R1ntax 2.2 – Deutsch Trainer Game</title>
+ <style>
+-body{
+-  margin:0;
+-  font-family:Arial;
+-  overflow:hidden;
+-  background:#020617;
+-  color:white;
+-  text-align:center;
++body {
++  margin: 0;
++  font-family: Arial, sans-serif;
++  overflow-x: hidden;
++  background: #020617;
++  color: white;
++  text-align: center;
+ }
+ 
+-#stars{
+-  position:fixed;
+-  top:0;left:0;width:100%;height:100%;z-index:-1;
+-  background:black;
++#stars {
++  position: fixed;
++  top: 0;
++  left: 0;
++  width: 100%;
++  height: 100%;
++  z-index: -1;
++  background: black;
+ }
+ 
+-h1{
+-  margin-top:30px;
+-  font-size:45px;
+-  color:#38bdf8;
+-  letter-spacing:3px;
++h1 {
++  margin-top: 30px;
++  font-size: 42px;
++  color: #38bdf8;
++  letter-spacing: 3px;
+ }
+ 
+-.container{
+-  max-width:700px;
+-  margin:auto;
+-  padding:20px;
+-  position:relative;
+-  z-index:1;
++.container {
++  max-width: 760px;
++  margin: auto;
++  padding: 20px;
++  position: relative;
++  z-index: 1;
+ }
+ 
+-input,textarea{
+-  padding:10px;
+-  border-radius:8px;
+-  border:none;
+-  margin:5px;
++input,
++select {
++  padding: 10px;
++  border-radius: 8px;
++  border: none;
++  margin: 5px;
+ }
+ 
+-button{
+-  padding:10px 18px;
+-  border:none;
+-  border-radius:10px;
+-  background:#22c55e;
+-  color:white;
+-  cursor:pointer;
+-  margin:5px;
+-  font-weight:bold;
+-  transition:0.3s;
++button {
++  padding: 10px 18px;
++  border: none;
++  border-radius: 10px;
++  background: #22c55e;
++  color: white;
++  cursor: pointer;
++  margin: 5px;
++  font-weight: bold;
++  transition: 0.3s;
+ }
+ 
+-button:hover{
+-  background:#16a34a;
++button:hover {
++  background: #16a34a;
+ }
+ 
+-.card{
+-  margin-top:30px;
+-  perspective:1000px;
++.secondary {
++  background: #334155;
+ }
+ 
+-.flip-card-inner{
+-  background:#1e293b;
+-  border-radius:20px;
+-  box-shadow:0 0 20px rgba(0,0,0,0.5);
+-  width:100%;
+-  padding:30px;
+-  transition:transform 0.6s;
+-  transform-style:preserve-3d;
+-  cursor:pointer;
++.secondary:hover {
++  background: #475569;
+ }
+ 
+-.flip-card-front, .flip-card-back{
+-  backface-visibility:hidden;
++.card {
++  margin-top: 25px;
+ }
+ 
+-.flip-card-front{
+-  font-size:30px;
++.word-card {
++  background: #1e293b;
++  border-radius: 20px;
++  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
++  width: 100%;
++  padding: 30px;
++  box-sizing: border-box;
++  font-size: 32px;
++  font-weight: bold;
+ }
+ 
+-.flip-card-back{
+-  font-size:28px;
+-  color:#22c55e;
+-  transform:rotateY(180deg);
++.option {
++  background: #334155;
++  padding: 12px;
++  margin: 10px;
++  border-radius: 10px;
++  cursor: pointer;
++  transition: 0.2s;
+ }
+ 
+-.option{
+-  background:#334155;
+-  padding:12px;
+-  margin:10px;
+-  border-radius:10px;
+-  cursor:pointer;
+-  transition:0.2s;
++.option:hover {
++  background: #475569;
++  transform: scale(1.03);
+ }
+ 
+-.option:hover{
+-  background:#475569;
+-  transform:scale(1.05);
++.progress {
++  margin-top: 15px;
++  opacity: 0.7;
+ }
+ 
+-.progress{
+-  margin-top:15px;
+-  opacity:0.7;
++.message {
++  margin-top: 15px;
++  font-size: 20px;
++  font-weight: bold;
++  min-height: 28px;
+ }
+ 
+-.message{
+-  margin-top:15px;
+-  font-size:20px;
+-  font-weight:bold;
++.correct {
++  color: #22c55e;
+ }
+ 
+-.correct{
+-  color:#22c55e;
++.wrong {
++  color: #ef4444;
+ }
+ 
+-.wrong{
+-  color:#ef4444;
++.score {
++  font-size: 36px;
++  margin-top: 18px;
++  color: #facc15;
+ }
+ 
+-.score{
+-  font-size:22px;
+-  margin-top:10px;
+-  color:#facc15;
++.levelup {
++  font-size: 28px;
++  color: #f472b6;
++  font-weight: bold;
++  animation: blink 0.8s ease-in-out 2;
+ }
+ 
+-.levelup{
+-  font-size:28px;
+-  color:#f472b6;
+-  font-weight:bold;
+-  animation:blink 0.8s ease-in-out 2;
++.music {
++  margin-top: 15px;
+ }
+ 
+-@keyframes blink{
+-  0%{opacity:1;}
+-  50%{opacity:0;}
+-  100%{opacity:1;}
++.music-row {
++  display: flex;
++  gap: 8px;
++  justify-content: center;
++  flex-wrap: wrap;
++}
++
++.hint {
++  opacity: 0.75;
++  font-size: 14px;
++}
++
++@keyframes blink {
++  0% { opacity: 1; }
++  50% { opacity: 0; }
++  100% { opacity: 1; }
+ }
+ </style>
+ </head>
+ <body>
+ <canvas id="stars"></canvas>
+ 
+-<h1>R1ntax 2.1</h1>
++<h1>R1ntax 2.2</h1>
+ <h3>Deutsch Trainer Game</h3>
+ 
+ <div class="container">
+-<h3>Добавь слова</h3>
+-<input id="word" placeholder="Deutsch Wort">
+-<input id="translation" placeholder="Перевод">
+-<br>
+-<button onclick="addWord()">Добавить</button>
+-<p id="count">0 / 50</p>
+-
+-<h3>Или вставь список</h3>
+-<textarea id="list" placeholder="der Blick - взгляд
+-die Adresse - адрес"></textarea>
+-<br>
+-<button onclick="addList()">Добавить список</button>
+-
+-<br><br>
+-<button onclick="startGame()">Начать тренировку</button>
+-
+-<div class="music">
+-<input type="file" id="musicFile">
+-<button onclick="playMusic()">▶ Музыка</button>
+-<audio id="audio" loop></audio>
+-</div>
++  <h3>Добавь слово вручную (по желанию)</h3>
++  <input id="word" placeholder="Deutsch Wort">
++  <input id="translation" placeholder="Перевод">
++  <br>
++  <button onclick="addWord()">Добавить слово</button>
++  <button class="secondary" onclick="loadDefaultWords()">Загрузить базу слов</button>
++  <p id="count">0 / 500</p>
++
++  <button onclick="startGame()">Начать тренировку</button>
++
++  <div class="music">
++    <h3>Яндекс Музыка</h3>
++    <div class="music-row">
++      <select id="ymTrack"></select>
++      <button onclick="openYandexMusic()">Открыть трек</button>
++    </div>
++    <p class="hint">Треки открываются в Яндекс Музыке (обычно в новой вкладке).</p>
++  </div>
+ 
+-<div id="game"></div>
+-<div id="message" class="message"></div>
+-<div class="score" id="score">Очки: 0 | Уровень: 1</div>
++  <div id="game"></div>
++  <div id="message" class="message"></div>
++  <div class="score" id="score">Очки: 0 | Уровень: 1</div>
+ 
+-<audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+-<audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
++  <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
++  <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
++</div>
+ 
+ <script>
+-let words=[], index=0, score=0, level=1, xp=0
+-
+-// Добавление слов вручную
+-function addWord(){
+-  let w=document.getElementById("word").value
+-  let t=document.getElementById("translation").value
+-  if(!w || !t) return
+-  if(words.length>=50){ alert("Максимум 50 слов"); return }
+-  words.push({word:w,translation:t})
+-  document.getElementById("count").innerText=words.length+" / 50"
+-  document.getElementById("word").value=""
+-  document.getElementById("translation").value=""
+-}
+-
+-// Добавление списка
+-function addList(){
+-  let text=document.getElementById("list").value.split("\n")
+-  text.forEach(line=>{
+-    let parts=line.split("-")
+-    if(parts.length==2 && words.length<50){
+-      words.push({word:parts[0].trim(),translation:parts[1].trim()})
+-    }
++const defaultWords = [
++  { word: "Ampel", translation: "светофор" },
++  { word: "Apotheke", translation: "аптека" },
++  { word: "Dieb", translation: "вор" },
++  { word: "Experte", translation: "эксперт" },
++  { word: "Freiheit", translation: "свобода" },
++  { word: "Gerät", translation: "устройство / прибор" },
++  { word: "Kontrolle", translation: "контроль / проверка" },
++  { word: "Polizist", translation: "полицейский" },
++  { word: "Sender", translation: "передатчик / канал" },
++  { word: "Straße", translation: "улица" },
++  { word: "Weg", translation: "путь / дорога" },
++  { word: "Ziel", translation: "цель" },
++  { word: "gehen", translation: "идти" },
++  { word: "den Ausgang suchen", translation: "искать выход" },
++  { word: "zuhören", translation: "слушать (внимательно)" },
++  { word: "blind", translation: "слепой" },
++  { word: "grün", translation: "зелёный" },
++  { word: "links", translation: "слева / налево" },
++  { word: "rechts", translation: "справа / направо" },
++  { word: "rot", translation: "красный" },
++  { word: "bald", translation: "скоро" },
++  { word: "denn", translation: "потому что" },
++  { word: "geradeaus", translation: "прямо" },
++  { word: "hinter", translation: "позади" },
++  { word: "neben", translation: "рядом" },
++  { word: "vor", translation: "перед" },
++  { word: "warum", translation: "почему" },
++  { word: "weg", translation: "прочь / нет" },
++  { word: "zuerst", translation: "сначала" },
++  { word: "Bahnhof", translation: "вокзал" },
++  { word: "Bank", translation: "банк" },
++  { word: "Bar", translation: "бар" },
++  { word: "Disco", translation: "дискотека" },
++  { word: "Fabrik", translation: "фабрика" },
++  { word: "Flughafen", translation: "аэропорт" },
++  { word: "Geschäft", translation: "магазин" },
++  { word: "Haltestelle", translation: "остановка" },
++  { word: "Kino", translation: "кинотеатр" },
++  { word: "Krankenhaus / Spital", translation: "больница" },
++  { word: "Laptop", translation: "ноутбук" },
++  { word: "Park", translation: "парк" },
++  { word: "Parkplatz", translation: "парковка" },
++  { word: "Schwimmbad", translation: "бассейн" },
++  { word: "Plan", translation: "план" },
++  { word: "fremd", translation: "чужой / незнакомый" },
++  { word: "Badewanne", translation: "ванна" },
++  { word: "Bett", translation: "кровать" },
++  { word: "Dusche", translation: "душ" },
++  { word: "Flur / Gang / Korridor", translation: "коридор" },
++  { word: "Herd", translation: "плита" },
++  { word: "Küche", translation: "кухня" },
++  { word: "Regal", translation: "полка" },
++  { word: "Sessel / Fauteuil", translation: "кресло" },
++  { word: "Sofa", translation: "диван" },
++  { word: "Teppich", translation: "ковёр" },
++  { word: "Toilette", translation: "туалет" },
++  { word: "Waschbecken", translation: "раковина" },
++  { word: "Waschmaschine", translation: "стиральная машина" },
++  { word: "Wohnzimmer / Stube", translation: "гостиная" },
++  { word: "Zimmer", translation: "комната" },
++  { word: "Boden", translation: "пол" },
++  { word: "Brille", translation: "очки" },
++  { word: "Ecke", translation: "угол" },
++  { word: "Pass", translation: "паспорт" },
++  { word: "Schlüssel", translation: "ключ" },
++  { word: "Tür", translation: "дверь" },
++  { word: "Wand", translation: "стена" },
++  { word: "hängen", translation: "висеть" },
++  { word: "liegen", translation: "лежать" },
++  { word: "an", translation: "на (вертикально)" },
++  { word: "über", translation: "над" },
++  { word: "unter", translation: "под" },
++  { word: "zwischen", translation: "между" },
++  { word: "Dom", translation: "собор" },
++  { word: "Einwohner", translation: "житель" },
++  { word: "Fluss", translation: "река" },
++  { word: "Insel", translation: "остров" },
++  { word: "Rathaus", translation: "ратуша" },
++  { word: "See", translation: "озеро" },
++  { word: "Sehenswürdigkeit", translation: "достопримечательность" },
++  { word: "Balkon", translation: "балкон" },
++  { word: "Brücke", translation: "мост" },
++  { word: "Gruß", translation: "приветствие" },
++  { word: "Kaufhaus / Warenhaus", translation: "универмаг" },
++  { word: "Möbel", translation: "мебель" },
++  { word: "Zentrum", translation: "центр" },
++  { word: "denken", translation: "думать" },
++  { word: "direkt", translation: "прямо / напрямую" },
++  { word: "lieb", translation: "милый" },
++  { word: "besonders", translation: "особенно" },
++  { word: "Bibliothek", translation: "библиотека" },
++  { word: "Einkauf", translation: "покупка" },
++  { word: "Sänger", translation: "певец" },
++  { word: "Theater", translation: "театр" },
++  { word: "U-Bahn", translation: "метро" },
++  { word: "fein", translation: "тонкий / хороший" },
++  { word: "nachts", translation: "ночью" },
++  { word: "der Januar", translation: "январь" },
++  { word: "der Februar", translation: "февраль" },
++  { word: "der März", translation: "март" },
++  { word: "der April", translation: "апрель" },
++  { word: "der Mai", translation: "май" },
++  { word: "der Juli", translation: "июль" },
++  { word: "der August", translation: "август" },
++  { word: "der September", translation: "сентябрь" },
++  { word: "der Oktober", translation: "октябрь" },
++  { word: "der November", translation: "ноябрь" },
++  { word: "der Dezember", translation: "декабрь" },
++  { word: "orange", translation: "оранжевый" },
++  { word: "rosa", translation: "розовый" },
++  { word: "schwarz", translation: "чёрный" },
++  { word: "weiß", translation: "белый" },
++  { word: "violett", translation: "фиолетовый" },
++  { word: "blau", translation: "синий" },
++  { word: "braun", translation: "коричневый" },
++  { word: "gelb", translation: "жёлтый" },
++  { word: "grau", translation: "серый" },
++  { word: "lang", translation: "длинный" },
++  { word: "modern", translation: "современный" },
++  { word: "verschieden", translation: "разный" },
++  { word: "gesund", translation: "здоровый" },
++  { word: "langsam", translation: "медленно" },
++  { word: "früher", translation: "раньше" },
++  { word: "später", translation: "позже" },
++  { word: "kalt", translation: "холодный" },
++  { word: "bitter", translation: "горький" },
++  { word: "schlimm", translation: "плохой / ужасный" },
++  { word: "fertig", translation: "готовый" },
++  { word: "der Mechaniker", translation: "механик" },
++  { word: "der Kursleiter", translation: "преподаватель курса" },
++  { word: "der Chef", translation: "начальник" },
++  { word: "der Doktor (Dr.)", translation: "доктор" },
++  { word: "der Kollege", translation: "коллега (муж.)" },
++  { word: "die Kollegin", translation: "коллега (жен.)" },
++  { word: "der Kunde", translation: "клиент" },
++  { word: "jeder", translation: "каждый" },
++  { word: "jemand", translation: "кто-то" },
++  { word: "das Auge", translation: "глаз" },
++  { word: "der Bauch", translation: "живот" },
++  { word: "das Bein", translation: "нога" },
++  { word: "der Finger", translation: "палец" },
++  { word: "die Brust", translation: "грудь" },
++  { word: "der Hals", translation: "шея" },
++  { word: "der Mund", translation: "рот" },
++  { word: "der Rücken", translation: "спина" },
++  { word: "die Hand", translation: "рука" },
++  { word: "die Nase", translation: "нос" },
++  { word: "das Ohr", translation: "ухо" },
++  { word: "das Gesicht", translation: "лицо" },
++  { word: "der Körper", translation: "тело" },
++  { word: "der Schmerz", translation: "боль" },
++  { word: "die Gesundheit", translation: "здоровье" },
++  { word: "die Besserung", translation: "улучшение" },
++  { word: "der Ausweis", translation: "удостоверение" },
++  { word: "die Brieftasche", translation: "кошелёк" },
++  { word: "die Kreditkarte", translation: "кредитная карта" },
++  { word: "die Tasche", translation: "сумка" },
++  { word: "der Brief", translation: "письмо" },
++  { word: "die Einladung", translation: "приглашение" },
++  { word: "die Fahrkarte", translation: "билет" },
++  { word: "baden", translation: "купаться" },
++  { word: "lachen", translation: "смеяться" },
++  { word: "schlafen", translation: "спать" },
++  { word: "helfen", translation: "помогать" },
++  { word: "wiederholen", translation: "повторять" },
++  { word: "übernehmen", translation: "принимать (на себя)" },
++  { word: "entfernen", translation: "удалять" },
++  { word: "gestern", translation: "вчера" },
++  { word: "seit", translation: "с (какого-то времени)" },
++  { word: "deshalb", translation: "поэтому" },
++  { word: "übrigens", translation: "кстати" },
++  { word: "hoffentlich", translation: "надеюсь" },
++  { word: "natürlich", translation: "конечно" },
++  { word: "unbedingt", translation: "обязательно" },
++  { word: "das Bier", translation: "пиво" },
++  { word: "der Wein", translation: "вино" },
++  { word: "das Fest", translation: "праздник" },
++  { word: "das Geschenk", translation: "подарок" },
++  { word: "der Zucker", translation: "сахар" },
++  { word: "die Flasche", translation: "бутылка" },
++  { word: "der Frühling", translation: "весна" },
++  { word: "der Sommer", translation: "лето" },
++  { word: "der Herbst", translation: "осень" },
++  { word: "der Winter", translation: "зима" },
++  { word: "das Frühjahr", translation: "весна (формально)" },
++  { word: "das Feld", translation: "поле" },
++]
++
++const yandexTracks = [
++  { name: "Моя Волна", url: "https://music.yandex.ru/home" },
++  { name: "Чарт: Популярное", url: "https://music.yandex.ru/chart" },
++  { name: "Плейлист: Новинки", url: "https://music.yandex.ru/users/music-blog/playlists/2437" }
++]
++
++let words = []
++let index = 0
++let score = 0
++let level = 1
++let xp = 0
++
++function initYandexPlaylist() {
++  const select = document.getElementById("ymTrack")
++  select.innerHTML = ""
++  yandexTracks.forEach((track) => {
++    const option = document.createElement("option")
++    option.value = track.url
++    option.textContent = track.name
++    select.appendChild(option)
+   })
+-  document.getElementById("count").innerText=words.length+" / 50"
+ }
+ 
+-// Музыка
+-function playMusic(){
+-  let file=document.getElementById("musicFile").files[0]
+-  if(file){
+-    let audio=document.getElementById("audio")
+-    audio.src=URL.createObjectURL(file)
+-    audio.play()
++function openYandexMusic() {
++  const url = document.getElementById("ymTrack").value
++  if (!url) return
++  window.open(url, "_blank", "noopener")
++}
++
++function updateCount() {
++  document.getElementById("count").innerText = words.length + " / 500"
++}
++
++function addWord() {
++  const w = document.getElementById("word").value.trim()
++  const t = document.getElementById("translation").value.trim()
++
++  if (!w || !t) return
++  if (words.length >= 500) {
++    alert("Максимум 500 слов")
++    return
+   }
++
++  words.push({ word: w, translation: t })
++  updateCount()
++  document.getElementById("word").value = ""
++  document.getElementById("translation").value = ""
++}
++
++function loadDefaultWords() {
++  words = [...defaultWords]
++  updateCount()
++  document.getElementById("message").innerHTML = "База слов загружена ✅"
++  document.getElementById("message").className = "message correct"
++}
++
++function shuffle(array) {
++  array.sort(() => Math.random() - 0.5)
+ }
+ 
+-// Перемешать массив
+-function shuffle(array){ array.sort(()=>Math.random()-0.5) }
++function startGame() {
++  if (words.length < 4) {
++    alert("Нужно минимум 4 слова для тренировки")
++    return
++  }
+ 
+-// Начало игры
+-function startGame(){
+-  if(words.length===0){ alert("Добавьте хотя бы одно слово"); return }
+-  index=0; score=0; level=1; xp=0
+-  document.getElementById("score").innerText="Очки: "+score+" | Уровень: "+level
++  index = 0
++  score = 0
++  level = 1
++  xp = 0
++  document.getElementById("score").innerText = "Очки: " + score + " | Уровень: " + level
++  document.getElementById("message").innerHTML = ""
+   shuffle(words)
+   nextWord()
+ }
+ 
+-// Следующее слово
+-function nextWord(){
+-  if(index>=words.length){
+-    document.getElementById("game").innerHTML="<h2>Готово 🎉</h2>"
+-    document.getElementById("message").innerHTML=""
++function nextWord() {
++  if (index >= words.length) {
++    document.getElementById("game").innerHTML = "<h2>Готово 🎉</h2>"
++    document.getElementById("message").innerHTML = ""
+     return
+   }
+-  let current=words[index]
+-  let options=[current.translation]
+-  while(options.length<4){
+-    let rand=words[Math.floor(Math.random()*words.length)].translation
+-    if(!options.includes(rand)) options.push(rand)
++
++  const current = words[index]
++  const options = [current.translation]
++
++  while (options.length < 4) {
++    const rand = words[Math.floor(Math.random() * words.length)].translation
++    if (!options.includes(rand)) options.push(rand)
+   }
++
+   shuffle(options)
+-  let html=`<div class="card">
+-  <div class="flip-card-inner" id="flipCard">
+-    <div class="flip-card-front">${current.word}</div>
+-    <div class="flip-card-back">${current.translation}</div>
+-  </div>
+-  </div>`
+-  options.forEach(o=>{
+-    html+=`<div class="option" onclick="check('${o}')">${o}</div>`
++
++  const game = document.getElementById("game")
++  game.innerHTML = ""
++
++  const card = document.createElement("div")
++  card.className = "card"
++  card.innerHTML = `<div class="word-card">${current.word}</div>`
++  game.appendChild(card)
++
++  options.forEach((optionValue) => {
++    const option = document.createElement("div")
++    option.className = "option"
++    option.textContent = optionValue
++    option.addEventListener("click", () => check(optionValue))
++    game.appendChild(option)
+   })
+-  html+=`<div class="progress">Слово: ${index+1} / ${words.length}</div>`
+-  document.getElementById("game").innerHTML=html
++
++  const progress = document.createElement("div")
++  progress.className = "progress"
++  progress.textContent = `Слово: ${index + 1} / ${words.length}`
++  game.appendChild(progress)
+ }
+ 
+-// Проверка ответа
+-function check(answer){
+-  let current=words[index]
+-  let correct = current.translation
+-  let message=document.getElementById("message")
+-  if(answer===correct){
++function check(answer) {
++  const current = words[index]
++  const correct = current.translation
++  const message = document.getElementById("message")
++
++  if (answer === correct) {
+     document.getElementById("correctSound").play()
+-    score+=10
+-    xp+=10
+-    // Повышение уровня каждые 50 XP
+-    if(xp>=50){ level++; xp=0; message.innerHTML="<span class='levelup'>🎉 LEVEL UP! 🎉</span>" }
+-    else{
+-      let congrats=["Отлично! 🎉","Супер! 🔥","Правильно! 💪","Так держать! 🚀","Молодец! ⭐"]
+-      message.innerHTML=congrats[Math.floor(Math.random()*congrats.length)]
++    score += 10
++    xp += 10
++
++    if (xp >= 50) {
++      level++
++      xp = 0
++      message.innerHTML = "<span class='levelup'>🎉 LEVEL UP! 🎉</span>"
++    } else {
++      const congrats = ["Отлично! 🎉", "Супер! 🔥", "Правильно! 💪", "Так держать! 🚀", "Молодец! ⭐"]
++      message.innerHTML = congrats[Math.floor(Math.random() * congrats.length)]
+     }
+-    message.className="message correct"
+-    document.getElementById("score").innerText="Очки: "+score+" | Уровень: "+level
+-    document.getElementById("flipCard").style.transform="rotateY(180deg)"
++
++    message.className = "message correct"
++    document.getElementById("score").innerText = "Очки: " + score + " | Уровень: " + level
++
+     index++
+-    setTimeout(()=>{
+-      message.innerHTML=""
++    setTimeout(() => {
++      message.innerHTML = ""
+       nextWord()
+-    },1000)
+-  }else{
++    }, 900)
++  } else {
+     document.getElementById("wrongSound").play()
+-    message.innerHTML="❌ Неправильно. Попробуй ещё!"
+-    message.className="message wrong"
++    message.innerHTML = "❌ Неправильно. Попробуй ещё!"
++    message.className = "message wrong"
+   }
+ }
+ 
+-// Анимация звезд
+-const canvas=document.getElementById("stars")
+-const ctx=canvas.getContext("2d")
+-canvas.width=window.innerWidth
+-canvas.height=window.innerHeight
+-let stars=[]
+-for(let i=0;i<200;i++){
+-  stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5,s:Math.random()*0.05})
++const canvas = document.getElementById("stars")
++const ctx = canvas.getContext("2d")
++canvas.width = window.innerWidth
++canvas.height = window.innerHeight
++
++const stars = []
++for (let i = 0; i < 200; i++) {
++  stars.push({
++    x: Math.random() * canvas.width,
++    y: Math.random() * canvas.height,
++    r: Math.random() * 1.5,
++    s: Math.random() * 0.05
++  })
+ }
+-function animateStars(){
+-  ctx.clearRect(0,0,canvas.width,canvas.height)
+-  stars.forEach(s=>{
++
++function animateStars() {
++  ctx.clearRect(0, 0, canvas.width, canvas.height)
++  stars.forEach((s) => {
+     ctx.beginPath()
+-    ctx.arc(s.x,s.y,s.r,0,Math.PI*2)
+-    ctx.fillStyle="white"
++    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
++    ctx.fillStyle = "white"
+     ctx.fill()
+-    s.x+=s.s
+-    if(s.x>canvas.width)s.x=0
++    s.x += s.s
++    if (s.x > canvas.width) s.x = 0
+   })
+   requestAnimationFrame(animateStars)
+ }
+-animateStars()
+-window.onresize=function(){
+-  canvas.width=window.innerWidth
+-  canvas.height=window.innerHeight
++
++window.onresize = function () {
++  canvas.width = window.innerWidth
++  canvas.height = window.innerHeight
+ }
++
++initYandexPlaylist()
++animateStars()
+ </script>
+ </body>
+ </html>
+ 
+EOF
+)
