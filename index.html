@@ -1,9 +1,9 @@
  (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
 diff --git a/index.html b/index.html
-index 2869fb380d6cdb46cadde7f9303166a72b6b7fce..d553155abe568443719f6b2baa4701a2d9d3900f 100644
+index 2869fb380d6cdb46cadde7f9303166a72b6b7fce..a289c579599ecb9e8747fdd595c6a9b9b22d7d1f 100644
 --- a/index.html
 +++ b/index.html
-@@ -1,313 +1,569 @@
+@@ -1,313 +1,525 @@
  <!DOCTYPE html>
  <html lang="ru">
  <head>
@@ -229,26 +229,12 @@ index 2869fb380d6cdb46cadde7f9303166a72b6b7fce..d553155abe568443719f6b2baa4701a2
 -  color:#f472b6;
 -  font-weight:bold;
 -  animation:blink 0.8s ease-in-out 2;
-+.music {
-+  margin-top: 15px;
- }
+-}
  
 -@keyframes blink{
 -  0%{opacity:1;}
 -  50%{opacity:0;}
 -  100%{opacity:1;}
-+.music-row {
-+  display: flex;
-+  gap: 8px;
-+  justify-content: center;
-+  flex-wrap: wrap;
-+}
-+
-+.hint {
-+  opacity: 0.75;
-+  font-size: 14px;
-+}
-+
 +@keyframes blink {
 +  0% { opacity: 1; }
 +  50% { opacity: 0; }
@@ -295,14 +281,6 @@ index 2869fb380d6cdb46cadde7f9303166a72b6b7fce..d553155abe568443719f6b2baa4701a2
 +
 +  <button onclick="startGame()">Начать тренировку</button>
 +
-+  <div class="music">
-+    <h3>Яндекс Музыка</h3>
-+    <div class="music-row">
-+      <select id="ymTrack"></select>
-+      <button onclick="openYandexMusic()">Открыть трек</button>
-+    </div>
-+    <p class="hint">Треки открываются в Яндекс Музыке (обычно в новой вкладке).</p>
-+  </div>
  
 -<div id="game"></div>
 -<div id="message" class="message"></div>
@@ -330,16 +308,6 @@ index 2869fb380d6cdb46cadde7f9303166a72b6b7fce..d553155abe568443719f6b2baa4701a2
 -  document.getElementById("count").innerText=words.length+" / 50"
 -  document.getElementById("word").value=""
 -  document.getElementById("translation").value=""
--}
--
--// Добавление списка
--function addList(){
--  let text=document.getElementById("list").value.split("\n")
--  text.forEach(line=>{
--    let parts=line.split("-")
--    if(parts.length==2 && words.length<50){
--      words.push({word:parts[0].trim(),translation:parts[1].trim()})
--    }
 +const defaultWords = [
 +  { word: "Ampel", translation: "светофор" },
 +  { word: "Apotheke", translation: "аптека" },
@@ -529,11 +497,6 @@ index 2869fb380d6cdb46cadde7f9303166a72b6b7fce..d553155abe568443719f6b2baa4701a2
 +  { word: "das Feld", translation: "поле" },
 +]
 +
-+const yandexTracks = [
-+  { name: "Моя Волна", url: "https://music.yandex.ru/home" },
-+  { name: "Чарт: Популярное", url: "https://music.yandex.ru/chart" },
-+  { name: "Плейлист: Новинки", url: "https://music.yandex.ru/users/music-blog/playlists/2437" }
-+]
 +
 +let words = []
 +let index = 0
@@ -541,17 +504,26 @@ index 2869fb380d6cdb46cadde7f9303166a72b6b7fce..d553155abe568443719f6b2baa4701a2
 +let level = 1
 +let xp = 0
 +
-+function initYandexPlaylist() {
-+  const select = document.getElementById("ymTrack")
-+  select.innerHTML = ""
-+  yandexTracks.forEach((track) => {
-+    const option = document.createElement("option")
-+    option.value = track.url
-+    option.textContent = track.name
-+    select.appendChild(option)
-   })
--  document.getElementById("count").innerText=words.length+" / 50"
++
++
++function updateCount() {
++  document.getElementById("count").innerText = words.length + " / 500"
  }
+ 
+-// Добавление списка
+-function addList(){
+-  let text=document.getElementById("list").value.split("\n")
+-  text.forEach(line=>{
+-    let parts=line.split("-")
+-    if(parts.length==2 && words.length<50){
+-      words.push({word:parts[0].trim(),translation:parts[1].trim()})
+-    }
+-  })
+-  document.getElementById("count").innerText=words.length+" / 50"
+-}
++function addWord() {
++  const w = document.getElementById("word").value.trim()
++  const t = document.getElementById("translation").value.trim()
  
 -// Музыка
 -function playMusic(){
@@ -560,20 +532,6 @@ index 2869fb380d6cdb46cadde7f9303166a72b6b7fce..d553155abe568443719f6b2baa4701a2
 -    let audio=document.getElementById("audio")
 -    audio.src=URL.createObjectURL(file)
 -    audio.play()
-+function openYandexMusic() {
-+  const url = document.getElementById("ymTrack").value
-+  if (!url) return
-+  window.open(url, "_blank", "noopener")
-+}
-+
-+function updateCount() {
-+  document.getElementById("count").innerText = words.length + " / 500"
-+}
-+
-+function addWord() {
-+  const w = document.getElementById("word").value.trim()
-+  const t = document.getElementById("translation").value.trim()
-+
 +  if (!w || !t) return
 +  if (words.length >= 500) {
 +    alert("Максимум 500 слов")
@@ -591,14 +549,14 @@ index 2869fb380d6cdb46cadde7f9303166a72b6b7fce..d553155abe568443719f6b2baa4701a2
 +  updateCount()
 +  document.getElementById("message").innerHTML = "База слов загружена ✅"
 +  document.getElementById("message").className = "message correct"
-+}
-+
-+function shuffle(array) {
-+  array.sort(() => Math.random() - 0.5)
  }
  
 -// Перемешать массив
 -function shuffle(array){ array.sort(()=>Math.random()-0.5) }
++function shuffle(array) {
++  array.sort(() => Math.random() - 0.5)
++}
++
 +function startGame() {
 +  if (words.length < 4) {
 +    alert("Нужно минимум 4 слова для тренировки")
@@ -787,7 +745,6 @@ index 2869fb380d6cdb46cadde7f9303166a72b6b7fce..d553155abe568443719f6b2baa4701a2
 +  canvas.height = window.innerHeight
  }
 +
-+initYandexPlaylist()
 +animateStars()
  </script>
  </body>
